@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>87 / 120 - Nomos 1 on the Putnam scale</title>
+    <meta
+      name="description"
+      content="What Nomos 1's 87/120 on the 2024 Putnam actually means, visualized."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="intro">
+        <a class="wordmark" href="https://www.hillclimb.com/">hillclimb</a>
+        <p class="eyebrow">Nomos 1 / the 2024 Putnam</p>
+        <h1>87<span class="of">&nbsp;/&nbsp;120</span></h1>
+        <p class="lede">
+          Nomos 1, a 30B parameter model, scored 87 out of 120 on the 2024
+          Putnam - good for <strong>2nd of 3,988</strong> competitors. Here's
+          what that number means on the scale of one of the world's hardest math
+          exams.
+        </p>
+      </header>
+
+      <section class="hill-section" aria-label="Score visualization">
+        <svg
+          id="hill"
+          viewBox="0 0 1000 620"
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-labelledby="hillTitle hillDesc"
+        >
+          <title id="hillTitle">Putnam score climb, 0 to 120</title>
+          <desc id="hillDesc">
+            A path rising from a score of 0 to 120, with Nomos 1's score of 87
+            marked near the summit.
+          </desc>
+
+          <defs>
+            <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7f7f5" />
+              <stop offset="100%" stop-color="#f7f7f5" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="620" fill="url(#skyFade)" />
+
+          <!-- axis / baseline -->
+          <line
+            id="baseline"
+            x1="60"
+            y1="540"
+            x2="960"
+            y2="540"
+            stroke="#dcdcd6"
+            stroke-width="1.5"
+          />
+
+          <!-- decorative descent after the peak - not part of the data mapping -->
+          <path
+            id="descentPath"
+            d=""
+            fill="none"
+            stroke="#d0d0c9"
+            stroke-width="2"
+          />
+
+          <!-- the ascending, data-bearing climb: score 0 (bottom-left) to score 120 (peak) -->
+          <path
+            id="climbPath"
+            d=""
+            fill="none"
+            stroke="#c5c5bd"
+            stroke-width="2"
+          />
+          <path
+            id="climbPathFill"
+            d=""
+            fill="none"
+            stroke="#11110f"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-dasharray="1"
+            stroke-dashoffset="1"
+          />
+
+          <!-- Putnam Fellow shaded band (90–119), drawn by hill.js once path geometry is known -->
+          <g id="fellowBand"></g>
+
+          <!-- milestone markers, populated by hill.js -->
+          <g id="milestones"></g>
+
+          <!-- the climbing dot -->
+          <circle id="climber" r="7" fill="#11110f" opacity="0" />
+
+          <!-- axis labels -->
+          <text x="60" y="562" class="axisLabel">0</text>
+          <text x="960" y="562" class="axisLabel end">120</text>
+          <text x="510" y="588" class="axisLabel mid">
+            Putnam score, out of 120
+          </text>
+        </svg>
+
+        <div id="tooltip" class="tooltip" role="status" hidden></div>
+      </section>
+
+      <section class="stats" aria-label="Key figures">
+        <div class="stat">
+          <span class="stat-num">3,988</span>
+          <span class="stat-label">competitors, 2024</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">12</span>
+          <span class="stat-label">problems, A1–B6</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">0</span>
+          <span class="stat-label">median score, most years</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1938</span>
+          <span class="stat-label">competition founded</span>
+        </div>
+      </section>
+
+      <section class="grid-section">
+        <p class="eyebrow">exam structure</p>
+        <p class="grid-caption">
+          Every Putnam is two three-hour sessions, six problems each, ten points
+          a problem - a fresh, hand-crafted reasoning environment, once a year,
+          since 1938.
+        </p>
+        <div class="problem-grid" id="problemGrid"></div>
+      </section>
+
+      <hr />
+
+      <section class="sources" aria-label="Sources">
+        <p class="eyebrow">sources</p>
+        <ul id="sourceList"></ul>
+      </section>
+
+      <footer>
+        <p class="copyright">
+          An independent visualization of a remarkable result.
+        </p>
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="hill.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
